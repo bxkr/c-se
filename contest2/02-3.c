@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -5,7 +6,8 @@ typedef enum {
     INPUT_SUCCESS = 0,
     INPUT_NULL_PTR = 1,
     INPUT_READ_ERROR = 2,
-    INPUT_UNABLE_TO_ALLOCATE = 3,
+    INPUT_INVALID_VALUE = 3,
+    INPUT_UNABLE_TO_ALLOCATE = 4,
 } input_outcome;
 
 static input_outcome input_array(long long **out_array, size_t *out_count);
@@ -44,6 +46,9 @@ static input_outcome input_array(long long **out_array, size_t *out_count) {
     if (scanf("%zu", &temp_count) != 1) { // NOLINT(*-err34-c)
         return INPUT_READ_ERROR;
     }
+    if (temp_count == SIZE_MAX) {
+        return INPUT_INVALID_VALUE;
+    }
     if (temp_count == 0) {
         *out_count = 0;
         *out_array = NULL;
@@ -73,6 +78,9 @@ static void print_input_error(const input_outcome error) {
             break;
         case INPUT_READ_ERROR:
             fprintf(stderr, "Input error!\n");
+            break;
+        case INPUT_INVALID_VALUE:
+            fprintf(stderr, "Invalid value entered!\n");
             break;
         case INPUT_UNABLE_TO_ALLOCATE:
             fprintf(stderr, "Cannot allocate enough memory!\n");

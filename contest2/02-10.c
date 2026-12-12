@@ -1,12 +1,13 @@
 #include <math.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#define EXIT_IF_ERROR(outcome)          \
-    do {                                \
-        if (outcome != INPUT_SUCCESS) { \
-            print_input_error(outcome); \
-            return EXIT_FAILURE;        \
-        }                               \
+#define EXIT_IF_ERROR(outcome)            \
+    do {                                  \
+        if ((outcome) != INPUT_SUCCESS) { \
+            print_input_error((outcome)); \
+            return EXIT_FAILURE;          \
+        }                                 \
     } while (0)
 
 static const double MAX_SEGMENT_DISTANCE = 100.0;
@@ -79,7 +80,8 @@ static input_outcome input_distance(double *out_distance) {
     if (scanf("%lf", &temp_number) != 1) { // NOLINT(*-err34-c)
         return INPUT_READ_ERROR;
     }
-    if (!(temp_number > 0.0 && temp_number <= MAX_SEGMENT_DISTANCE)) { // !(...) to reject NaN
+    const bool is_valid = temp_number > 0.0 && temp_number <= MAX_SEGMENT_DISTANCE; // !is_valid to reject NaN
+    if (!is_valid) {
         return INPUT_INVALID_VALUE;
     }
     *out_distance = temp_number;
